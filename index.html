@@ -1,0 +1,12 @@
+<input type="file" id="file" accept="audio/*">
+<audio id="player" controls></audio>
+<script>
+  const fileInput = document.getElementById('file');
+  const player = document.getElementById('player');
+  fileInput.addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    player.src = URL.createObjectURL(f);
+    player.play();
+  });
+</script>
